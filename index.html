@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Quest ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #ff4d6d, #ffd1dc, #ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.9);
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  max-width: 600px;
+  width: 90%;
+  animation: fadeIn 0.8s ease;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #d90429;
+}
+
+p {
+  font-size: 1.4rem;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 15px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: #ff758f;
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff1e56;
+  transform: scale(1.05);
+}
+
+button.correct {
+  background: #2ecc71 !important;
+}
+
+button.wrong {
+  animation: shake 0.3s;
+}
+
+.hidden {
+  display: none;
+}
+
+.emoji {
+  position: fixed;
+  font-size: 4rem;
+  animation: pop 1s ease forwards;
+  z-index: 999;
+}
+
+.heart {
+  font-size: 6rem;
+  animation: pop 1.2s ease forwards;
+}
+
+.rose {
+  position: fixed;
+  top: -50px;
+  font-size: 2rem;
+  animation: fall linear forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="card" id="intro">
+  <h1>Hi Sheren ❤️</h1>
+  <p>Win the next few tasks to become <strong>Aisukuttan's Valentine in 2026 💕</strong></p>
+  <button onclick="next('q1')">Start the Challenge 💘</button>
+</div>
+
+<!-- QUESTIONS -->
+<div class="card hidden" id="q1">
+  <h1>Question 1</h1>
+  <p>Where did we first meet in person?</p>
+  <button onclick="check(1,this)">Hole in the wall.</button>
+  <button onclick="wrong(this)">Wall in the hole.</button>
+  <button onclick="wrong(this)">Ass hole</button>
+  <button onclick="wrong(this)">I dont remember it</button>
+</div>
+
+<div class="card hidden" id="q2">
+  <h1>Question 2</h1>
+  <p>When did we decide we will try this together?</p>
+  <button onclick="check(2,this)">July 14</button>
+  <button onclick="wrong(this)">December 31</button>
+  <button onclick="wrong(this)">August 28</button>
+  <button onclick="wrong(this)">U better go and figure it out 😏</button>
+</div>
+
+<div class="card hidden" id="q3">
+  <h1>Question 3</h1>
+  <p>My all time food I go for while suggesting</p>
+  <button onclick="check(3,this)">Chicken roll</button>
+  <button onclick="wrong(this)">Dosa</button>
+  <button onclick="wrong(this)">Puttu</button>
+  <button onclick="wrong(this)">Whatever u make</button>
+</div>
+
+<div class="card hidden" id="q4">
+  <h1>Question 4</h1>
+  <p>My favorite song that reminds of you</p>
+  <button onclick="wrong(this)">Abhi na jao</button>
+  <button onclick="wrong(this)">Tu hai toh</button>
+  <button onclick="wrong(this)">Cigarettes after sex</button>
+  <button onclick="check(4,this)">All the above</button>
+</div>
+
+<div class="card hidden" id="q5">
+  <h1>Question 5</h1>
+  <p>What I like more in you</p>
+  <button onclick="wrong(this)">Your smile</button>
+  <button onclick="wrong(this)">Your body</button>
+  <button onclick="wrong(this)">Your personality</button>
+  <button onclick="check(5,this)">Your audacity to choose me as your wife</button>
+</div>
+
+<div class="card hidden" id="q6">
+  <h1>Question 6</h1>
+  <p>What is my favorite quote</p>
+  <button onclick="wrong(this)">Thank you universe</button>
+  <button onclick="wrong(this)">Thank you universe</button>
+  <button onclick="wrong(this)">Thank you universe</button>
+  <button onclick="check(6,this)">Thank you universe for giving me this thankakudam</button>
+</div>
+
+<!-- QUALIFICATION -->
+<div class="card hidden" id="finalQ">
+  <h1>💖 Qualified 💖</h1>
+  <p>Now you are qualified to become <strong>Aisukuttan's Valentine</strong><br>Are you sure you can be the best valentine ever?</p>
+  <button onclick="finalYes()">Yes</button>
+  <button onclick="finalYes()">Hell Yes</button>
+  <button onclick="finalYes()">Fucking Hell Yes</button>
+</div>
+
+<!-- LOVE PAGE -->
+<div class="card hidden" id="love">
+  <h1>❤️ I Love You Sherineeee ❤️</h1>
+  <p>Yours lovingly,<br><strong>Aisukuttan</strong> 🌹</p>
+</div>
+
+<script>
+let current = 1;
+
+// Go to next card
+function next(id) {
+  document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// Pop kiss emoji
+function kiss() {
+  const e = document.createElement('div');
+  e.className = 'emoji';
+  e.innerHTML = '😘';
+  e.style.left = '50%';
+  e.style.top = '50%';
+  e.style.transform = 'translate(-50%,-50%)';
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 1000);
+}
+
+// Correct answer
+function check(q, btn) {
+  btn.classList.add('correct');
+  kiss();
+  setTimeout(() => {
+    next(q < 6 ? 'q' + (q + 1) : 'finalQ');
+  }, 800);
+}
+
+// Wrong answer - funny shake & message
+function wrong(btn) {
+  btn.classList.add('wrong');
+  setTimeout(() => btn.classList.remove('wrong'), 300);
+  alert("Oops 😏 Try again! You know better than that...");
+}
+
+// Final YES page
+function finalYes() {
+  document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+  document.getElementById('love').classList.remove('hidden');
+
+  // Pop big heart
+  const heart = document.createElement('div');
+  heart.className = 'emoji heart';
+  heart.innerHTML = '❤️';
+  heart.style.left = '50%';
+  heart.style.top = '50%';
+  heart.style.transform = 'translate(-50%,-50%)';
+  document.body.appendChild(heart);
+
+  // Falling roses + confetti
+  roses();
+  confetti();
+}
+
+// Falling roses
+function roses() {
+  for (let i = 0; i < 30; i++) {
+    const r = document.createElement('div');
+    r.className = 'rose';
+    r.innerHTML = '🌹';
+    r.style.left = Math.random() * 100 + 'vw';
+    r.style.animationDuration = (3 + Math.random() * 3) + 's';
+    document.body.appendChild(r);
+    setTimeout(() => r.remove(), 6000);
+  }
+}
+
+// Confetti effect
+function confetti() {
+  const colors = ['#ff4d6d','#ff758f','#ffd1dc','#ffffff'];
+  for(let i=0;i<50;i++){
+    const c = document.createElement('div');
+    c.style.position = 'fixed';
+    c.style.width = '10px';
+    c.style.height = '10px';
+    c.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+    c.style.top = '-10px';
+    c.style.left = Math.random()*100+'vw';
+    c.style.opacity = 0.8;
+    c.style.borderRadius = '50%';
+    c.style.animation = `fall 3s ease forwards`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+</script>
+</body>
+</html>
